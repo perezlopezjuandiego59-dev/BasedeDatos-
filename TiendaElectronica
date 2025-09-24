@@ -1,0 +1,61 @@
+CREATE DATABASE techworld;
+USE techworld;
+
+CREATE TABLE clientes (
+id INT AUTO_INCREMENT PRIMARY KEY,
+dni VARCHAR (13) NOT NULL UNIQUE,
+nombre_completo VARCHAR (100) NOT NULL,
+direccion VARCHAR (150),
+telefono VARCHAR (10) NOT NULL UNIQUE, 
+correo VARCHAR (40) NOT NULL UNIQUE 
+);
+
+CREATE TABLE categorias (
+id INT AUTO_INCREMENT PRIMARY KEY,
+nombre VARCHAR (50) NOT NULL
+);
+
+CREATE TABLE productos (
+id INT AUTO_INCREMENT PRIMARY KEY,
+categorias_id INT NOT NULL,
+nombre VARCHAR (50) NOT NULL,
+marca VARCHAR (50),
+precio DECIMAL (10,2) NOT NULL,
+stock_disponible INT NOT NULL,
+FOREIGN KEY (categorias_id) REFERENCES categorias(id) 
+);
+
+CREATE TABLE ventas (
+id INT AUTO_INCREMENT PRIMARY KEY,
+clientes_id INT NOT NULL,
+fecha DATE NOT NULL,
+monto_total DECIMAL (12,2) NOT NULL, 
+metodo_de_pago VARCHAR (50) NOT NULL,
+FOREIGN KEY (clientes_id) REFERENCES clientes(id)
+);
+
+CREATE TABLE productos_vendidos (
+id INT AUTO_INCREMENT PRIMARY KEY,
+venta_id INT NOT NULL,
+producto_id INT NOT NULL,
+cantidad INT NOT NULL,
+FOREIGN KEY (venta_id) REFERENCES ventas(id),
+FOREIGN KEY (producto_id) REFERENCES productos(id)
+);
+
+CREATE TABLE tecnicos (
+id INT AUTO_INCREMENT PRIMARY KEY,
+nombre VARCHAR (100) NOT NULL,
+especialidad VARCHAR (100) NOT NULL,
+anos_experiencia INT
+);
+
+CREATE TABLE tecnicos_productos (
+id INT AUTO_INCREMENT PRIMARY KEY,
+tecnicos_id INT NOT NULL,
+productos_id INT NOT NULL,
+fecha DATE NOT NULL,
+descripcion VARCHAR (150) NOT NULL,
+FOREIGN KEY (tecnicos_id) REFERENCES tecnicos(id),
+FOREIGN KEY (productos_id) REFERENCES productos(id)
+);
